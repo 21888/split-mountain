@@ -1,0 +1,27 @@
+:root{--silk:#f1e0b8;--ink:#2a2018;--seal:#a8321f;--jade:#7fd6bb;--f:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;--k:"Kaiti SC","STKaiti","KaiTi",var(--f)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#a98650;font-family:var(--f);color:var(--silk);-webkit-user-select:none;user-select:none}
+#view{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;opacity:0;transition:opacity 1.2s}.ready #view{opacity:1}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:8px 10px}button:focus-visible{outline:2px solid var(--silk);outline-offset:2px}
+#tips{position:fixed;right:max(22px,env(safe-area-inset-right));top:50%;transform:translateY(-58%);display:flex;flex-direction:column;gap:14px;pointer-events:none}
+#tips p{margin:0;display:flex;flex-direction:row-reverse;align-items:center;gap:12px;font-size:14px;text-shadow:0 1px 5px #2a1a08,0 0 2px #2a1a08;transition:transform .25s}
+#tips b{display:grid;place-items:center;width:42px;height:42px;background:var(--seal);color:#fbeccb;font:400 24px/1 var(--k);border-radius:4px;box-shadow:0 0 0 2px #a8321f,0 0 0 3.5px #fbeccb99;transition:.25s}
+#tips .hit{transform:translateX(-8px)}#tips .hit b{background:#e0b24e;color:#4a1a0e}
+#tips .g{display:none}.cam #tips .g{display:inline}.cam #tips .m{display:none}
+#meter{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:12px;font-size:15px;text-shadow:0 1px 4px #2a1a08;pointer-events:none}
+#meter div{width:min(30vw,300px);height:3px;background:#2a1a0877}#meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d9a441,#e4532c);transition:width .6s}#meter b{font-weight:400;min-width:3em;font-variant-numeric:tabular-nums}
+nav{position:fixed;left:14px;top:12px;display:flex;font-size:14px;text-shadow:0 1px 4px #2a1a08}nav button:hover{color:#fff}
+#mirror{position:fixed;left:26px;bottom:26px;width:170px;height:170px;border-radius:50%;border:5px solid #8a6530;box-shadow:0 0 0 2px #e2c27a,0 8px 28px #20120599;display:none;background:#3a2817}.cam #mirror{display:block}
+#note{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);padding:8px 18px;background:#2a1a08c4;border-radius:3px;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:88vw}#note.on{opacity:1}
+#say{position:fixed;left:0;right:0;top:13%;text-align:center;pointer-events:none;opacity:0}#say b{display:block;font:400 clamp(44px,7vw,96px)/1.2 var(--k);letter-spacing:.18em;text-indent:.18em;color:#fff3d2;text-shadow:0 2px 18px #7a2a10,0 0 4px #3a1508}#say span{font-size:18px;text-shadow:0 1px 6px #2a1a08}
+#say.on{animation:say 1.5s both}#say.on:has(span){animation-duration:4.2s}@keyframes say{0%{opacity:0;transform:scale(1.35)}10%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+#charge{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 calc(160px*var(--c,0)) color-mix(in srgb,#9a4dff66 var(--v,0%),#3fbf9f55)}
+nav,#tips,#meter{opacity:0;transition:opacity .8s;visibility:hidden}.play nav,.play #tips,.play #meter{opacity:1;visibility:visible}
+#intro{position:fixed;inset:0;display:flex;align-items:center;padding:0 clamp(24px,9vw,150px);background:linear-gradient(90deg,#1d1309e6,#1d130999 38%,#1d130900 75%);transition:opacity .9s,visibility .9s}#intro.gone{opacity:0;visibility:hidden}
+.scroll h1{margin:0;font:400 clamp(60px,9vw,132px)/1.1 var(--k);letter-spacing:.06em;color:#fbeccb;text-shadow:0 4px 30px #000a}.scroll p{font-size:clamp(18px,1.7vw,24px);line-height:1.9;margin:20px 0 34px}
+.go{display:flex;gap:16px;flex-wrap:wrap}.go button{padding:14px 30px;font-size:19px;border-radius:4px;border:1px solid #f1e0b8aa}.go button:first-child{background:var(--seal);border-color:var(--seal);color:#fff3d8}.go button:hover{filter:brightness(1.15)}
+.scroll small{display:block;margin-top:22px;opacity:.85;font-size:14px}
+@media(max-width:700px){#tips{top:64px;transform:none;right:14px;gap:10px}#tips b{width:32px;height:32px;font-size:18px}#tips p{font-size:12px}#mirror{width:104px;height:104px;left:14px;bottom:64px}nav{font-size:13px;left:4px}}
+@media(prefers-reduced-motion:reduce){#say.on{animation-timing-function:steps(1)}}
+#load{position:fixed;right:8vw;bottom:12vh;font:20px var(--k);transition:opacity .6s}.ready #load{opacity:0}
+
+#goCam:disabled{opacity:.55;cursor:wait}

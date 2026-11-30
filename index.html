@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>一掌山河</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%23a8321f'/><path d='M5 25L13 8l4 8 3-5 7 14zM19 3L12 29' fill='none' stroke='%23fbeccb' stroke-width='2.4'/></svg>">
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="load">画卷展开中…</div>
+<div id="say" aria-live="polite"></div>
+<div id="charge"></div>
+<aside id="tips">
+  <p data-k="slash"><b>劈</b><span class="g">张手快速挥砍</span><span class="m">按住左键快划</span></p>
+  <p data-k="throw"><b>炸</b><span class="g">握拳聚气，挥出或张开</span><span class="m">按住蓄力，松开</span></p>
+  <p data-k="restore"><b>复</b><span class="g">双掌静举一秒</span><span class="m">按 R 键</span></p>
+</aside>
+<div id="meter"><span>破</span><div><i></i></div><b>0%</b></div>
+<nav><button id="camBtn">开启手势</button><button id="sndBtn">声音 开</button><button id="resetBtn">复原 R</button></nav>
+<canvas id="mirror" width="320" height="320"></canvas>
+<div id="note" role="status"></div>
+<section id="intro">
+  <div class="scroll">
+    <h1>一掌山河</h1>
+    <p>举手一劈，群峰两断。<br>握拳一掷，楼台成灰。</p>
+    <div class="go"><button id="goCam">以手入画</button><button id="goMouse">用鼠标玩</button></div>
+    <small>摄像头画面只在本机识别，不上传、不保存。</small>
+  </div>
+</section>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
